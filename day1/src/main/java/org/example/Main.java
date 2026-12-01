@@ -14,7 +14,7 @@ public class Main {
         final List<Integer> leastFreq = getFirstN(sortedList, 3);
 
         System.out.printf("Part 1: %s%n", product(mostFreq));
-        System.out.printf("Part 1: %s%n", product(leastFreq));
+        System.out.printf("Part 2: %s%n", product(leastFreq));
     }
 
     private static int[] parseInput() {
