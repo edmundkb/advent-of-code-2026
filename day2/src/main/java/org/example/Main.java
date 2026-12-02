@@ -62,6 +62,7 @@ public class Main {
             for (int i = order.length - 1; i > 0; i--) {
                 if (freqMap.containsKey(order[i])) {
                     curr = order[i];
+                    break;
                 }
             }
         }
@@ -74,14 +75,10 @@ public class Main {
             }
             freqMap.remove(curr);
 
-            if (position == 0) {
-                position = order.length - 1;
-            } else {
-                for (int i = position - 1; i > 0; i--) {
-                    if (freqMap.containsKey(order[i])) {
-                        position = i;
-                        break;
-                    }
+            for (int i = order.length - 1; i > 0; i--) {
+                if (freqMap.containsKey(order[i])) {
+                    position = i;
+                    break;
                 }
             }
             curr = order[position];
