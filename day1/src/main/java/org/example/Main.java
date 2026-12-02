@@ -8,7 +8,7 @@ public class Main {
 
     public static void main(String[] args) {
 
-        final HashMap<Integer,Integer> map = generateFreqMap(parseInput());
+        final Map<Integer,Integer> map = generateFreqMap(parseInput());
         final List<Integer> sortedList = sortByFrequency(map);
         final List<Integer> mostFreq = getFirstN(sortedList.reversed(), 3);
         final List<Integer> leastFreq = getFirstN(sortedList, 3);
@@ -38,7 +38,7 @@ public class Main {
                 .toArray();
     }
 
-    private static List<Integer> sortByFrequency(HashMap<Integer,Integer> map) {
+    private static List<Integer> sortByFrequency(Map<Integer,Integer> map) {
         return map.entrySet()
                 .stream()
                 .sorted(Map.Entry.<Integer, Integer>comparingByValue())
@@ -46,8 +46,8 @@ public class Main {
                 .toList();
     }
 
-    private static HashMap<Integer,Integer> generateFreqMap(int[] inputList) {
-        final HashMap<Integer,Integer> map = new HashMap<>();
+    private static Map<Integer,Integer> generateFreqMap(int[] inputList) {
+        final Map<Integer,Integer> map = new HashMap<>();
 
         for (int i : inputList) {
             map.merge(i, 1, Integer::sum);
